@@ -27,6 +27,11 @@ function Dashboard() {
 
   const loadApplications = async () => {
     const data = await getApplications(token);
+    if (!Array.isArray(data)) {
+      localStorage.removeItem('token');
+      navigate('/login');
+      return;
+    }
     setApplications(data);
     setLoading(false);
   };

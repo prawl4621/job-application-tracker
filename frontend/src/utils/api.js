@@ -1,4 +1,4 @@
-const API_BASE = 'http://13.60.28.34:5000/api';
+const API_BASE = import.meta.env.DEV ? 'http://localhost:5000/api' : '/api';
 
 export async function registerUser(email, password) {
   const res = await fetch(`${API_BASE}/register`, {
