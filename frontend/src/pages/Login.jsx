@@ -31,7 +31,6 @@ export default function Login({ register = false }) {
           Applyflow
         </Link>
         <h1>{register ? "Create account" : "Sign in"}</h1>
-        <p>Temporary workspace. Use fictional details only.</p>
         <label>
           Email
           <input required type="email" name="email" maxLength="120" />

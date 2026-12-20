@@ -564,8 +564,7 @@ export default function Dashboard() {
           </section>
         )}
         <div className="foot">
-          {rows.length} of {apps.length} applications · Temporary data. Export a
-          copy before leaving.
+          {rows.length} of {apps.length} applications
         </div>
       </main>
       {editing && (
