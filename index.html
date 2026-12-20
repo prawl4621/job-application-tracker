@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opening Applyflow</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{--text:#172f30;--base:#f6f9f8;--glow:#d8f4e9;--accent:#087568;--track:#bce5da;--secondary:#456663}
+*{box-sizing:border-box}
+body{margin:0;font:16px system-ui,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 28%,var(--glow),transparent 68%),var(--base);display:grid;min-height:100vh;min-height:100svh;place-items:center}
+main{width:min(440px,92vw);text-align:center;padding:36px 10px}
+.mark{position:relative;width:88px;height:88px;display:grid;place-items:center;margin:auto}
+.mark::before{content:"";position:absolute;inset:0;border:3px solid var(--track);border-top-color:var(--accent);border-radius:50%;animation:turn 1.3s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.mark::before{animation:none}}
+h1{font-size:clamp(28px,6vw,36px);letter-spacing:-.045em;margin:18px 0 26px}
+h2{font-size:18px;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+p{font-size:15px;color:var(--secondary);line-height:1.6;max-width:340px;margin:auto}
+a,button{font:600 14px system-ui;color:var(--accent);text-underline-offset:4px}
+button{border:none;cursor:pointer;padding:12px 22px;border-radius:10px;background:var(--accent);color:var(--base);margin-bottom:22px}
+a{display:block;width:fit-content;margin:auto}
+#message{min-height:104px}
+.stopped .mark::before{animation:none;border-color:var(--track)}
+</style>
+</head>
+<body>
+<main>
+<div class="mark"><img src="icon.svg" alt="" width="56" height="56"></div>
+<h1>Applyflow</h1>
+<div id="message" role="status">
+<h2>Opening your workspace…</h2>
+<p>The first visit after a break can take about a minute. This page will open the app automatically.</p>
+</div>
+<button hidden>Try again</button>
+<a href="https://lakshya-job-application-tracker.onrender.com/">Open Applyflow directly ↗</a>
+<noscript>Use the link above to continue.</noscript>
+</main>
+<script>
+const link = document.querySelector('a')
+const title = document.querySelector('h2')
+const detail = document.querySelector('p')
+const retry = document.querySelector('button')
+const initial = [title.textContent, detail.textContent]
+function start(){
+  retry.hidden = true
+  document.body.classList.remove('stopped')
+  title.textContent = initial[0]
+  detail.textContent = initial[1]
+  let finished = false, next, timeout, image
+  const slow = setTimeout(()=>{ title.textContent = 'Still getting things ready…' }, 13000)
+  const end = setTimeout(()=>{
+    stop()
+    document.body.classList.add('stopped')
+    title.textContent = 'The app is taking longer than usual'
+    detail.textContent = 'Check your connection and try again, or use the direct link below.'
+    retry.hidden = false
+  }, 90000)
+  function stop(){
+    finished = true
+    clearTimeout(slow)
+    clearTimeout(end)
+    clearTimeout(next)
+    clearTimeout(timeout)
+    if(image) image.onload = image.onerror = null
+  }
+  function check(){
+    if(finished) return
+    // A real decoded image confirms Flask is serving files. A hosting
+    // provider's startup HTML cannot trigger a successful image load.
+    image = new Image()
+    image.onload = ()=>{
+      stop()
+      title.textContent = 'Ready to go'
+      detail.textContent = 'Opening Applyflow…'
+      location.replace(link.href)
+    }
+    image.onerror = ()=>{
+      image.onload = image.onerror = null
+      clearTimeout(timeout)
+      next = setTimeout(check, 3000)
+    }
+    timeout = setTimeout(image.onerror, 15000)
+    image.src = link.href + 'favicon.svg?ready=' + Date.now()
+  }
+  check()
+}
+retry.onclick = start
+start()
+</script>
+</body>
+</html>
