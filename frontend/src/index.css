@@ -6,11 +6,11 @@
   font:
     14px "Inter Variable",
     sans-serif;
-  color: #1e2135;
-  background: #f8f9fd;
-  --line: #e3e5ef;
-  --ink: #6350db;
-  --muted: #666d84;
+  color: #172f30;
+  background: #f6f9f8;
+  --line: #dfe8e5;
+  --ink: #086e63;
+  --muted: #5b706e;
 }
 body,
 h1,
@@ -71,7 +71,7 @@ button:disabled {
 .search:focus-within,
 .sort:focus-within,
 .badge:focus-within {
-  outline: 3px solid #a99cfa;
+  outline: 3px solid #65b8a7;
   outline-offset: 2px;
 }
 .lucide {
@@ -126,11 +126,11 @@ header .wrap {
   margin: 30px 0 22px;
   background:
     url(/flight.svg) right center/auto 100% no-repeat,
-    linear-gradient(100deg, #f0edff 37%, #dad5ff);
+    linear-gradient(103deg, #e5f4ee 36%, #c2e9e4);
   padding: 32px 38px;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px #765be611;
+  box-shadow: inset 0 0 0 1px #176c5814;
 }
 h1 {
   font-size: clamp(28px, 3vw, 36px);
@@ -139,22 +139,24 @@ h1 {
   font-weight: 720;
 }
 p {
-  color: #5e6177;
+  color: #456663;
   line-height: 1.55;
   margin: 9px 0 22px;
 }
 .primary,
 .danger {
-  background: #6447e9;
+  background: #087568;
   color: white;
   padding: 0 17px;
   height: 42px;
   border-radius: 9px;
-  box-shadow: 0 2px 4px #3e288421;
+  box-shadow:
+    0 3px 7px #0c604629,
+    inset 0 1px 0 #ffffff26;
   font-weight: 600;
 }
 .primary:hover {
-  background: #5434d0;
+  background: #075b52;
   color: white;
 }
 .primary svg {
@@ -176,7 +178,7 @@ nav button,
 .board article {
   background: white;
   border: 1px solid var(--line);
-  box-shadow: 0 2px 3px #25254003;
+  box-shadow: 0 2px 3px #103d3308;
 }
 nav button {
   padding: 16px 18px;
@@ -184,7 +186,12 @@ nav button {
   flex-direction: column;
   border-radius: 13px;
   gap: 10px;
-  transition: 0.15s;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+nav button[aria-pressed="true"] strong {
+  color: var(--accent);
 }
 nav button:hover,
 nav button[aria-pressed="true"] {
@@ -192,11 +199,11 @@ nav button[aria-pressed="true"] {
   background: var(--tint);
 }
 nav button[aria-pressed="true"] {
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 2px 5px #13584b0a;
 }
 nav span {
   font-size: 13px;
-  color: #555c73;
+  color: #465f5d;
 }
 nav svg,
 nav button[aria-pressed="true"] span {
@@ -209,28 +216,28 @@ strong {
   letter-spacing: -1px;
 }
 .all {
-  --accent: #694de6;
-  --tint: #f1eeff;
+  --accent: #087568;
+  --tint: #e4f5ef;
 }
 .applied {
-  --accent: #2768ce;
-  --tint: #eaf3ff;
+  --accent: #25649b;
+  --tint: #eaf4fc;
 }
 .oa {
-  --accent: #a76506;
-  --tint: #fff3d9;
+  --accent: #905710;
+  --tint: #fff3db;
 }
 .interview {
-  --accent: #8041cf;
-  --tint: #f3ebff;
+  --accent: #08706e;
+  --tint: #dbf4f1;
 }
 .offer {
-  --accent: #08855b;
-  --tint: #e0f7ed;
+  --accent: #39722b;
+  --tint: #eaf6df;
 }
 .rejected {
-  --accent: #ca4357;
-  --tint: #ffebef;
+  --accent: #ae4050;
+  --tint: #ffebea;
 }
 .tools {
   margin: 28px 0 15px;
@@ -242,7 +249,7 @@ strong {
 .export {
   height: 42px;
   border-radius: 9px;
-  color: #495069;
+  color: #405855;
   font-size: 13px;
   font-weight: 520;
   position: relative;
@@ -251,7 +258,7 @@ strong {
   width: min(370px, 40%);
   margin-right: auto;
   padding: 0 13px;
-  color: #82889a;
+  color: #6f8480;
   gap: 10px;
 }
 .search input {
@@ -260,12 +267,12 @@ strong {
   width: 100%;
   outline: none;
   background: none;
-  color: #323549;
+  color: #263e3c;
   font-weight: 420;
 }
 input::placeholder,
 textarea::placeholder {
-  color: #878da0;
+  color: #6a7c79;
 }
 .sort {
   padding: 0 13px;
@@ -292,10 +299,10 @@ textarea::placeholder {
   height: 32px;
   width: 38px;
   border-radius: 6px;
-  color: #72798e;
+  color: #637975;
 }
 .toggle button[aria-pressed="true"] {
-  background: #eeeaff;
+  background: #dcf3ec;
   color: var(--ink);
 }
 .toggle svg {
@@ -315,17 +322,17 @@ textarea::placeholder {
   min-height: 71px;
 }
 .table article {
-  border-top: 1px solid #eceef4;
+  border-top: 1px solid #e9efed;
 }
 .table article:hover {
-  background: #faf9ff;
+  background: #f4fbf8;
 }
 .headings {
   color: var(--muted);
   min-height: 45px;
   font-size: 12px;
   font-weight: 600;
-  background: #f1f3f9;
+  background: #edf3f1;
 }
 .headings span:last-child {
   text-align: right;
@@ -345,7 +352,7 @@ textarea::placeholder {
 .logo {
   width: 36px;
   height: 36px;
-  border: 1px solid #e6e7ef;
+  border: 1px solid #e1eae7;
   border-radius: 10px;
   background: white;
   display: grid;
@@ -356,7 +363,7 @@ textarea::placeholder {
 .role,
 time {
   font-weight: 440;
-  color: #474e65;
+  color: #405653;
 }
 time {
   font-size: 13px;
@@ -383,7 +390,7 @@ i {
 .actions {
   justify-content: flex-end;
   gap: 2px;
-  color: #767f95;
+  color: #617977;
 }
 .actions button,
 .actions a {
@@ -393,7 +400,7 @@ i {
 }
 .actions button:hover,
 .actions a:hover {
-  background: #edeaff;
+  background: #e0f3ed;
 }
 .actions svg {
   width: 16px;
@@ -406,7 +413,7 @@ i {
   overflow-x: auto;
 }
 .board section {
-  background: #edeff6;
+  background: #e9f1ed;
   border-radius: 12px;
   padding: 10px;
 }
@@ -449,7 +456,7 @@ i {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  background: #f0edff;
+  background: #e5f4ee;
 }
 .auth form,
 dialog {
@@ -459,7 +466,7 @@ dialog {
   background: white;
   border-radius: 18px;
   color: inherit;
-  box-shadow: 0 16px 60px #28204a26;
+  box-shadow: 0 16px 60px #16373126;
 }
 .auth form {
   max-width: 400px;
@@ -477,7 +484,7 @@ dialog {
   color: var(--ink);
 }
 dialog::backdrop {
-  background: #18163166;
+  background: #0e2c2866;
   backdrop-filter: blur(3px);
 }
 h2 {
@@ -500,7 +507,7 @@ label select,
 textarea {
   display: block;
   width: 100%;
-  border: 1px solid #d9dce7;
+  border: 1px solid #cddcd7;
   border-radius: 8px;
   padding: 11px;
   margin-top: 7px;
@@ -538,11 +545,31 @@ footer {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background: #25253b;
+  background: #183f38;
   color: white;
   border-radius: 10px;
   padding: 13px 22px;
   white-space: nowrap;
+}
+@media (min-width: 1081px) {
+  nav span .lucide {
+    background: var(--tint);
+    padding: 5px;
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+  }
+  nav button[aria-pressed="true"] svg {
+    background: var(--accent);
+    color: white;
+  }
+  nav button {
+    padding: 13px 16px;
+    gap: 8px;
+  }
+  nav strong {
+    padding-left: 2px;
+  }
 }
 @media (max-width: 1080px) {
   .hero {
@@ -550,7 +577,7 @@ footer {
       75% auto,
       100%;
     background-position: right bottom;
-    background-color: #efecff;
+    background-color: #e5f4ee;
   }
   nav button {
     padding: 14px 10px;
@@ -725,7 +752,7 @@ footer {
   }
   .hero {
     background-position:
-      right -24px bottom,
+      right -10px bottom,
       center;
   }
 }
