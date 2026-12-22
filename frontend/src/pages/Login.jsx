@@ -4,7 +4,7 @@ import { request, signIn } from "../utils/api";
 
 export default function Login({ register = false }) {
   const [error, setError] = useState(
-    location.search.includes("expired")
+    location.href.includes("?expired")
       ? "Session expired. Sign in again or start a new demo."
       : "",
   );
@@ -27,7 +27,7 @@ export default function Login({ register = false }) {
     <main className="auth">
       <form onSubmit={submit}>
         <Link className="brand" to="/">
-          <img src="/favicon.svg" alt="" />
+          <img src={import.meta.env.BASE_URL+"favicon.svg"} alt="" />
           Applyflow
         </Link>
         <h1>{register ? "Create account" : "Sign in"}</h1>
@@ -46,7 +46,7 @@ export default function Login({ register = false }) {
         </label>
         {error && <p role="alert">{error}</p>}
         <button className="primary" disabled={busy}>
-          {register ? "Create account" : "Sign in"}
+          {busy ? "Connecting…" : register ? "Create account" : "Sign in"}
         </button>
         <Link to={register ? "/login" : "/register"}>
           {register ? "Already registered? Sign in" : "Create account"}

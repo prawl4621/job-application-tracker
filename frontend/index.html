@@ -7,7 +7,13 @@
     <title>Applyflow · Job Application Tracker</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div role="status" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:12px;background:#f6f9f8;color:#087568;font:600 18px system-ui">
+        Opening Applyflow…
+        <progress aria-label="Loading" style="accent-color:#087568;height:6px;margin:auto"></progress>
+        <noscript>Enable JavaScript to open Applyflow.</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -289,7 +289,7 @@ export default function Dashboard() {
         )}
       </main>
     );
-  const workspace = localStorage.getItem("workspace") || "My workspace";
+  const workspace = localStorage.getItem("applyflow.workspace") || "My workspace";
   const guest = workspace === "Demo workspace";
   const matches = (a, key) => key === "all" || a.status === key;
   const rows = apps
@@ -405,7 +405,7 @@ export default function Dashboard() {
       <header>
         <div className="wrap row">
           <Link className="brand" to="/">
-            <img src="/favicon.svg" alt="" />
+            <img src={import.meta.env.BASE_URL+"favicon.svg"} alt="" />
             Applyflow
           </Link>
           <div className="account">
@@ -416,8 +416,8 @@ export default function Dashboard() {
             ) : (
               <button
                 onClick={() => {
-                  localStorage.removeItem("token");
-                  location.assign("/login");
+                  localStorage.removeItem("applyflow.token");
+                  location.assign(import.meta.env.VITE_API_ORIGIN ? "#/login" : "/login");
                 }}
               >
                 <LogOut />
